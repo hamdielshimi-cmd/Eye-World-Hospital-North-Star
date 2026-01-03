@@ -1,0 +1,2194 @@
+Put your HTML text here<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye World Hospital - Strategic Ecosystem Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #005b96;
+            --primary-light: #6497b1;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-muted: #6c757d;
+            --urgent-red: #d9534f;
+            --urgent-bg: #fdf2f2;
+            --stealth-grey: #6c757d;
+            --stealth-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html[dir="rtl"] {
+            direction: rtl;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003d6b 100%);
+            color: var(--white);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        .header-logo h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .header-logo p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .lang-option {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .lang-option.active {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .lang-option:not(.active) {
+            color: var(--white);
+        }
+
+        /* Layout */
+        .main-container {
+            display: flex;
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 0;
+            position: fixed;
+            top: 70px;
+            bottom: 0;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        html[dir="rtl"] .sidebar {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .sidebar-title {
+            padding: 0 25px 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+
+        html[dir="rtl"] .nav-item {
+            border-left: none;
+            border-right: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 91, 150, 0.05);
+        }
+
+        .nav-item.active {
+            background: rgba(0, 91, 150, 0.08);
+            border-left-color: var(--primary-blue);
+        }
+
+        html[dir="rtl"] .nav-item.active {
+            border-left-color: transparent;
+            border-right-color: var(--primary-blue);
+        }
+
+        .nav-item.urgent.active {
+            background: rgba(217, 83, 79, 0.08);
+            border-left-color: var(--urgent-red);
+        }
+
+        html[dir="rtl"] .nav-item.urgent.active {
+            border-left-color: transparent;
+            border-right-color: var(--urgent-red);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .nav-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .urgent-badge {
+            background: var(--urgent-red);
+            color: var(--white);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: auto;
+        }
+
+        html[dir="rtl"] .urgent-badge {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .stealth-badge {
+            background: var(--stealth-grey);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        html[dir="rtl"] .stealth-badge {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            transition: var(--transition);
+        }
+
+        html[dir="rtl"] .content {
+            margin-left: 0;
+            margin-right: 280px;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card.urgent {
+            border-left: 4px solid var(--urgent-red);
+        }
+
+        html[dir="rtl"] .card.urgent {
+            border-left: none;
+            border-right: 4px solid var(--urgent-red);
+        }
+
+        .card.stealth {
+            background: var(--stealth-bg);
+            border: 2px dashed var(--stealth-grey);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header .icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .card-content {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* List Styles */
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        html[dir="rtl"] .info-list li {
+            flex-direction: row-reverse;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .list-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .list-content strong {
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 100%);
+            border: 1px solid #b8daef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box.urgent {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fff5f5 100%);
+            border-color: #f5c6c6;
+        }
+
+        .highlight-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .highlight-box.urgent h4 {
+            color: var(--urgent-red);
+        }
+
+        .highlight-box p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Machine Cards */
+        .machine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .machine-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .machine-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .machine-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .machine-card .usp-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .machine-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003d6b 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-item.urgent {
+            background: linear-gradient(135deg, var(--urgent-red) 0%, #c9302c 100%);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tag-blue {
+            background: #e8f4fd;
+            color: var(--primary-blue);
+        }
+
+        .tag-orange {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .tag-green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tag-red {
+            background: #ffebee;
+            color: var(--urgent-red);
+        }
+
+        .tag-grey {
+            background: #f5f5f5;
+            color: var(--stealth-grey);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .warning-box svg {
+            width: 24px;
+            height: 24;
+            flex-shrink: 0;
+        }
+
+        /* Confidential Watermark */
+        .stealth-watermark {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stealth-watermark::before {
+            content: '🔒';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        html[dir="rtl"] .stealth-watermark::before {
+            right: auto;
+            left: 20px;
+        }
+
+        .stealth-watermark > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        html[dir="rtl"] .timeline {
+            padding-left: 0;
+            padding-right: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        html[dir="rtl"] .timeline::before {
+            left: auto;
+            right: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            border: 2px solid var(--white);
+        }
+
+        html[dir="rtl"] .timeline-item::before {
+            left: auto;
+            right: -34px;
+        }
+
+        .timeline-item h4 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            html[dir="rtl"] .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            html[dir="rtl"] .content {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .header {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-logo h1 {
+                font-size: 1rem;
+            }
+
+            .header-logo p {
+                display: none;
+            }
+
+            .machine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .header, .language-toggle {
+                display: none;
+            }
+
+            .content {
+                margin: 0;
+                padding: 20px;
+            }
+
+            .section {
+                display: block !important;
+                page-break-inside: avoid;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Overlay for mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <button class="mobile-toggle" onclick="toggleSidebar()">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <div class="header-logo">
+                <svg viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" fill="white" fill-opacity="0.2"/>
+                    <circle cx="25" cy="25" r="18" fill="white"/>
+                    <path d="M25 10 C15 10, 10 18, 10 25 C10 32, 15 40, 25 40 C35 40, 40 32, 40 25 C40 18, 35 10, 25 10" fill="#005b96"/>
+                    <circle cx="25" cy="24" r="6" fill="#003d6b"/>
+                    <path d="M25 8 L25 4 M25 44 L25 40 M8 25 L4 25 M44 25 L40 25" stroke="white" stroke-width="2"/>
+                </svg>
+                <div>
+                    <h1>Eye World Hospital</h1>
+                    <p>Strategic Ecosystem Dashboard</p>
+                </div>
+            </div>
+        </div>
+        <div class="language-toggle" onclick="toggleLanguage()">
+            <span class="lang-option active" data-lang="en">EN</span>
+            <span class="lang-option" data-lang="ar">عربي</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-title" data-i18n="navTitle">Strategic Arms</div>
+            <div class="nav-item active" onclick="showSection('arm1', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm1Title">Arm 1: Branding</span>
+            </div>
+            <div class="nav-item" onclick="showSection('arm2', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm2Title">Arm 2: Marketing</span>
+            </div>
+            <div class="nav-item" onclick="showSection('arm3', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm3Title">Arm 3: B2B Insurance</span>
+            </div>
+            <div class="nav-item" onclick="showSection('arm4', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="3" y1="9" x2="21" y2="9"/>
+                    <line x1="9" y1="21" x2="9" y2="9"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm4Title">Arm 4: Management</span>
+            </div>
+            <div class="nav-item" onclick="showSection('arm5', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm5Title">Arm 5: KSA Expansion</span>
+            </div>
+            <div class="nav-item urgent" onclick="showSection('arm6', this)">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span class="nav-text" data-i18n="arm6Title">Arm 6: Internal Team</span>
+                <span class="urgent-badge" data-i18n="urgentBadge">URGENT</span>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Arm 1: Branding -->
+            <section id="arm1" class="section active">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span data-i18n="arm1Title">Arm 1: Branding</span>
+                    </h2>
+                    <p data-i18n="arm1Subtitle">Building a comprehensive foundation for all marketing activities</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4 data-i18n="brandingObjective">Objective</h4>
+                    <p data-i18n="brandingObjectiveText">There is a clear need to build a comprehensive branding plan as a foundation for all marketing activities. This branding plan should support both short-term activations and long-term growth objectives.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label" data-i18n="timeframe">Timeframe Focus</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-i18n="brandCoverage">Brand Coverage</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label" data-i18n="growthPotential">Growth Potential</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span data-i18n="brandingComponents">Key Branding Components</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="shortTermTitle">Short-Term Activations</strong>
+                                    <span data-i18n="shortTermDesc">Quick marketing wins and immediate brand awareness campaigns</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="longTermTitle">Long-Term Growth</strong>
+                                    <span data-i18n="longTermDesc">Sustainable brand building and market position development</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="visualIdentityTitle">Visual Identity</strong>
+                                    <span data-i18n="visualIdentityDesc">Consistent branding across all touchpoints and materials</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="messagingTitle">Brand Messaging</strong>
+                                    <span data-i18n="messagingDesc">Clear, consistent communication aligned with hospital values</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arm 2: Marketing -->
+            <section id="arm2" class="section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span data-i18n="arm2Title">Arm 2: Short & Long-Term Marketing</span>
+                    </h2>
+                    <p data-i18n="arm2Subtitle">Comprehensive marketing strategy with targeting by economic segments</p>
+                </div>
+
+                <!-- C-Level Segment -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <span data-i18n="cLevelTitle">C-Level Segment Strategy</span>
+                        </h3>
+                        <span class="tag tag-blue" data-i18n="premiumTag">Premium Segment</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="highlight-box">
+                            <h4 data-i18n="cLevelApproach">Targeting Approach</h4>
+                            <p data-i18n="cLevelApproachText">Current offers targeting the C-level segment already exist, but need to be marketed by cities or specific areas, not broadly. Target audiences should be segmented further by geographic location, job categories, and most common diseases per area.</p>
+                        </div>
+
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="geoTargeting">Geographic Segmentation</strong>
+                                    <span data-i18n="geoTargetingDesc">Market by cities or specific areas, not broadly</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="jobCategories">Job Categories</strong>
+                                    <span data-i18n="jobCategoriesDesc">Segment by professional background and industry</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="diseaseAnalysis">Disease Pattern Analysis</strong>
+                                    <span data-i18n="diseaseAnalysisDesc">Target based on most common diseases per area using available data</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Special C-Level Offers (Stealth) -->
+                <div class="card stealth stealth-watermark">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--stealth-grey)" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span data-i18n="specialOffersTitle">Special C-Level Offers (Confidential)</span>
+                        </h3>
+                        <span class="tag tag-grey" data-i18n="stealthTag">Stealth Operation</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="highlight-box">
+                            <h4 data-i18n="discountSurgeries">Discounted Surgeries</h4>
+                            <p data-i18n="discountSurgeriesText">The hospital is ready to announce surgeries at 50% discounted prices, and potentially more depending on the patient's case.</p>
+                        </div>
+
+                        <div class="warning-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            <p><strong data-i18n="confidentialityNotice">Confidentiality Requirement:</strong> <span data-i18n="confidentialityText">Dr. Soha owns a charitable organization that can cover surgery costs. Neither her name nor Eye World Hospital should be explicitly mentioned in connection with this charity.</span></p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 data-i18n="charityCoverageTitle">Charity Coverage</h4>
+                            <p data-i18n="charityCoverageText">The charitable organization can cover a large percentage of surgery costs, and in some cases, may cover up to 100% of the surgery cost for qualifying patients.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 data-i18n="strategyTitle">Agreed Strategy</h4>
+                            <p data-i18n="strategyText">Announce the initiative without directly naming Dr. Soha or the hospital. Still communicate it carefully and proudly to reach people who genuinely need this support while maintaining brand perception among A and B-level audiences.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A & B-Level Segments -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                            <span data-i18n="abLevelTitle">A & B-Level Segments</span>
+                        </h3>
+                        <span class="tag tag-green" data-i18n="paidServicesTag">Paid Services</span>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="abLevelIntro">Strong interest in targeting A and B-level audiences who can afford paid services. However, to build an effective plan, the following information is needed:</p>
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="clinicConfirmation">Clinic Confirmation</strong>
+                                    <span data-i18n="clinicConfirmationDesc">Which clinics these segments will attend</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="visitTimings">Preferred Timings</strong>
+                                    <span data-i18n="visitTimingsDesc">The preferred timings for their visits</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p data-i18n="abLevelOutcome">Once this information is provided, a more accurate and targeted marketing plan can be developed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Urgent Machine Promotion -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            <span data-i18n="machinePromotionTitle">Urgent Medical Machine Promotion</span>
+                        </h3>
+                        <span class="tag tag-orange" data-i18n="urgentTag">Priority</span>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="machineIntro">Certain medical machines need immediate promotion. The marketing plan should include promoting these machines for direct patient use and proposing rental or usage models with doctors as an additional revenue stream.</p>
+
+                        <h4 style="margin: 25px 0 15px; color: var(--primary-blue);" data-i18n="machineListTitle">Featured Medical Equipment</h4>
+
+                        <div class="machine-grid">
+                            <div class="machine-card">
+                                <h4>Schwind</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="schwindUsp">Advanced corneal surgery system with precision laser technology for optimal surgical outcomes.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>Optomap</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="optomapUsp">Ultra-widefield retinal imaging for comprehensive eye examination and early detection.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>Visante</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="visanteUsp">Anterior segment imaging for detailed cornea analysis and surgical planning.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>IOLMaster</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="iolmasterUsp">Precision biometry for premium intraocular lens calculations and selection.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>Pentacam</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="pentacamUsp">3D anterior segment analysis for comprehensive surgical planning and diagnosis.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>Humphrey</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="humphreyUsp">Automated visual field testing for glaucoma detection and monitoring.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>YAG Laser</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="yagUsp">Precision capsulotomy and iridotomy procedures for optimal patient outcomes.</p>
+                            </div>
+                            <div class="machine-card">
+                                <h4>SLT Laser</h4>
+                                <div class="usp-label">Unique Selling Point</div>
+                                <p data-i18n="sltUsp">Selective laser trabeculoplasty for effective glaucoma management without surgery.</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box" style="margin-top: 25px;">
+                            <h4 data-i18n="revenueModelTitle">Revenue Model Options</h4>
+                            <ul class="info-list" style="margin-top: 15px;">
+                                <li>
+                                    <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <div class="list-content">
+                                        <strong data-i18n="directPatientUse">Direct Patient Use</strong>
+                                        <span data-i18n="directPatientUseDesc">Promote machines for direct patient treatments and procedures</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                    </svg>
+                                    <div class="list-content">
+                                        <strong data-i18n="doctorRentalModel">Doctor Rental Model</strong>
+                                        <span data-i18n="doctorRentalModelDesc">Rental or usage models with doctors as an additional revenue stream</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arm 3: B2B Insurance -->
+            <section id="arm3" class="section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span data-i18n="arm3Title">Arm 3: B2B Insurance Partnerships</span>
+                    </h2>
+                    <p data-i18n="arm3Subtitle">The Underground Trigger - Strategic B2B partnerships</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4 data-i18n="b2bOverviewTitle">B2B Line of Business</h4>
+                    <p data-i18n="b2bOverviewText">This line focuses on B2B partnerships, primarily with insurance companies, creating an additional revenue stream through corporate agreements.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span data-i18n="whyInsuranceTitle">Why Insurance Companies?</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="existingConnection">Existing Communication Line</strong>
+                                    <span data-i18n="existingConnectionDesc">Already existing communication due to insured patients visiting the hospital</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="previousContact">Previous Management Contact</strong>
+                                    <span data-i18n="previousContactDesc">Management has previously contacted several insurance companies</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <polyline points="20 12 20 22 4 22 4 12"/>
+                                    <rect x="2" y="7" width="20" height="5"/>
+                                    <line x1="12" y1="22" x2="12" y2="7"/>
+                                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="interestShown">Interest Expressed</strong>
+                                    <span data-i18n="interestShownDesc">These insurance companies showed interest in forming partnerships</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="corporateAccess">Corporate Client Access</strong>
+                                    <span data-i18n="corporateAccessDesc">Insurance companies have access to corporate clients with existing agreements</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                            <span data-i18n="opportunityTitle">Opportunity</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="opportunityIntro">Insurance companies can introduce the hospital to corporates they already work with, enabling the hospital to sign B2B deals offering:</p>
+                        <ul class="info-list" style="margin-top: 15px;">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="discountedServices">Discounted Medical Services</strong>
+                                    <span data-i18n="discountedServicesDesc">Special rates on medical services for corporate employees</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="familyBenefits">Extended Family Benefits</strong>
+                                    <span data-i18n="familyBenefitsDesc">Extended benefits coverage for employees' families</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card urgent">
+                    <div class="card-header">
+                        <h3 style="color: var(--urgent-red);">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span data-i18n="currentIssueTitle">Current Issue</span>
+                        </h3>
+                        <span class="tag tag-red" data-i18n="criticalTag">Critical</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="highlight-box urgent">
+                            <h4 data-i18n="followUpRequired">Communication Gap</h4>
+                            <p data-i18n="followUpRequiredText">Communication with insurance companies was initiated but never followed up. No deals were closed, and no corporate contact lists were collected.</p>
+                        </div>
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="noFollowUp">No Follow-Up</strong>
+                                    <span data-i18n="noFollowUpDesc">Communication started but never followed through</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="15" y1="9" x2="9" y2="15"/>
+                                    <line x1="9" y1="9" x2="15" y2="15"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="noDealsClosed">No Deals Closed</strong>
+                                    <span data-i18n="noDealsClosedDesc">Despite interest, no formal partnerships established</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="noContactLists">No Corporate Lists</strong>
+                                    <span data-i18n="noContactListsDesc">No corporate contact lists were collected for follow-up</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <span data-i18n="requiredActionTitle">Required Action</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="highlight-box">
+                            <h4 data-i18n="readyToActivate">Ready to Activate</h4>
+                            <p data-i18n="readyToActivateText">This business line is clear, validated, and ready to activate. It only needs a structured activation and follow-up plan. Dr. Soha requested a clear marketing and business development plan to activate and close these B2B deals.</p>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4 data-i18n="step1Title">Step 1: Contact Insurance Partners</h4>
+                                <p data-i18n="step1Desc">Re-engage with previously contacted insurance companies</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="step2Title">Step 2: Collect Corporate Lists</h4>
+                                <p data-i18n="step2Desc">Obtain corporate client contact information for B2B outreach</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="step3Title">Step 3: Present B2B Proposal</h4>
+                                <p data-i18n="step3Desc">Develop and present partnership proposals to corporate clients</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="step4Title">Step 4: Close Deals</h4>
+                                <p data-i18n="step4Desc">Finalize agreements and establish corporate partnerships</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arm 4: Management -->
+            <section id="arm4" class="section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                        <span data-i18n="arm4Title">Arm 4: Management & Structure</span>
+                    </h2>
+                    <p data-i18n="arm4Subtitle">Operational framework before advertising launch</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4 data-i18n="managementOverviewTitle">Project Complexity</h4>
+                    <p data-i18n="managementOverviewText">This is a large project with multiple business arms, and each arm has sub-components. Before launching ad campaigns, a management and operational plan must be created first.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label" data-i18n="totalArms">Business Arms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label" data-i18n="subComponents">Sub-Components</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1st</div>
+                        <div class="stat-label" data-i18n="priorityAction">Priority Action</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span data-i18n="planPurposeTitle">Purpose of Management Plan</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="planPurposeText">This plan will define priorities, responsibilities, and execution flow for all strategic arms.</p>
+                        <ul class="info-list" style="margin-top: 15px;">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                    <polyline points="2 17 12 22 22 17"/>
+                                    <polyline points="2 12 12 17 22 12"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="definePriorities">Define Priorities</strong>
+                                    <span data-i18n="definePrioritiesDesc">Establish clear hierarchy and sequence of initiatives</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="assignResponsibilities">Assign Responsibilities</strong>
+                                    <span data-i18n="assignResponsibilitiesDesc">Define ownership for each component and deliverable</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="executionFlow">Execution Flow</strong>
+                                    <span data-i18n="executionFlowDesc">Create timeline and workflow for project execution</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="accountabilityMechanisms">Accountability</strong>
+                                    <span data-i18n="accountabilityMechanismsDesc">Establish tracking and reporting mechanisms</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arm 5: KSA Expansion -->
+            <section id="arm5" class="section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span data-i18n="arm5Title">Arm 5: KSA Expansion</span>
+                    </h2>
+                    <p data-i18n="arm5Subtitle">Strategic expansion into Saudi Arabian market</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4 data-i18n="ksaObjectiveTitle">Strategic Goal</h4>
+                    <p data-i18n="ksaObjectiveText">One of the major strategic goals is to open a branch in KSA. The proposed approach is to leverage the strong and well-known name of Dr. Ihab Osman.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <span data-i18n="ksaStrategyTitle">Market Entry Strategy</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="ksaStrategyIntro">Enter the KSA market through strategic positioning and reputation-driven marketing, specifically tailored to the Saudi market.</p>
+                        <ul class="info-list" style="margin-top: 15px;">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="reputationLeverage">Leverage Dr. Ihab Osman's Brand</strong>
+                                    <span data-i18n="reputationLeverageDesc">Utilize existing reputation and recognition in the region</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="premiumPositioning">Premium Positioning</strong>
+                                    <span data-i18n="premiumPositioningDesc">Position as a premium healthcare destination in the Saudi market</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="localizedMessaging">Localized Messaging</strong>
+                                    <span data-i18n="localizedMessagingDesc">Tailor marketing messages to Saudi market preferences and culture</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="localPartnerships">Local Partnerships</strong>
+                                    <span data-i18n="localPartnershipsDesc">Build relationships with local partners and stakeholders</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M9 11l3 3L22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="regulatoryCompliance">Regulatory Compliance</strong>
+                                    <span data-i18n="regulatoryComplianceDesc">Ensure compliance with Saudi healthcare regulations and standards</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arm 6: Internal Team (URGENT) -->
+            <section id="arm6" class="section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--urgent-red);">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span style="color: var(--urgent-red);" data-i18n="arm6Title">Arm 6: Internal Team Development</span>
+                    </h2>
+                    <p data-i18n="arm6Subtitle" style="color: var(--urgent-red);">URGENT - Marketing team development and management plan</p>
+                </div>
+
+                <div class="highlight-box urgent">
+                    <h4 data-i18n="teamStatusTitle">Current Team Status</h4>
+                    <p data-i18n="teamStatusText">Dr. Soha highlighted concerns regarding the current in-house marketing team at the hospital. The team consists of approximately 5-6 employees who are officially responsible for handling many of the marketing tasks outlined in this project.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item urgent">
+                        <div class="stat-number">5-6</div>
+                        <div class="stat-label" data-i18n="teamSize">Team Members</div>
+                    </div>
+                    <div class="stat-item urgent">
+                        <div class="stat-number">!</div>
+                        <div class="stat-label" data-i18n="actionRequired">Action Required</div>
+                    </div>
+                    <div class="stat-item urgent">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-i18n="teamTransformation">Transformation Goal</div>
+                    </div>
+                </div>
+
+                <div class="card urgent">
+                    <div class="card-header">
+                        <h3 style="color: var(--urgent-red);">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span data-i18n="challengesTitle">Current Challenges</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="skillGapTitle">Lack of Skills</strong>
+                                    <span data-i18n="skillGapDesc">Insufficient skills and marketing knowledge to handle advanced marketing tasks</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="lowInitiativeTitle">Low Initiative</strong>
+                                    <span data-i18n="lowInitiativeDesc">Low initiative and effort in executing assigned responsibilities</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-red)" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="noStructureTitle">No Management Structure</strong>
+                                    <span data-i18n="noStructureDesc">Absence of clear managerial structure to supervise, guide, and ensure task completion</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span data-i18n="requiredDirectionTitle">Required Direction</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="highlight-box">
+                            <h4 data-i18n="essentialRequirementTitle">Essential Requirement</h4>
+                            <p data-i18n="essentialRequirementText">To successfully deliver this project, a functional and accountable marketing team is essential. Dr. Soha acknowledged that this level of execution cannot be achieved without a structured team and leadership. External strategy alone is not enough without internal capability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            <span data-i18n="developmentProgramTitle">Development Program</span>
+                        </h3>
+                        <span class="tag tag-orange" data-i18n="approvedTag">Dr. Soha Approved</span>
+                    </div>
+                    <div class="card-content">
+                        <p data-i18n="programIntro">Design and implement a Marketing Team Development Program with the following components:</p>
+                        <ul class="info-list" style="margin-top: 15px;">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="skillAssessmentTitle">Skill Assessment</strong>
+                                    <span data-i18n="skillAssessmentDesc">Assess current skill levels and identify capability gaps</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="trainingTitle">Training & Upskilling</strong>
+                                    <span data-i18n="trainingDesc">Targeted training aligned with hospital's marketing needs</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="rolesKPIsTitle">Clear Roles & KPIs</strong>
+                                    <span data-i18n="rolesKPIsDesc">Define clear roles, responsibilities, and performance metrics</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="reportingStructureTitle">Reporting Structure</strong>
+                                    <span data-i18n="reportingStructureDesc">Define reporting and management structure</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span data-i18n="outcomeTitle">Outcome Expectations</span>
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="info-list">
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="willingMembersTitle">Willing Team Members</strong>
+                                    <span data-i18n="willingMembersDesc">Team members willing to learn, develop, and commit will be fully supported and integrated into the future marketing structure</span>
+                                </div>
+                            </li>
+                            <li>
+                                <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                                <div class="list-content">
+                                    <strong data-i18n="unwillingMembersTitle">Unwilling Team Members</strong>
+                                    <span data-i18n="unwillingMembersDesc">Team members unwilling or unable to meet required standards will be professionally and respectfully exited, acknowledging their contribution while prioritizing project success</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Translation Data
+        const translations = {
+            en: {
+                navTitle: "Strategic Arms",
+                arm1Title: "Arm 1: Branding",
+                arm2Title: "Arm 2: Marketing",
+                arm3Title: "Arm 3: B2B Insurance",
+                arm4Title: "Arm 4: Management",
+                arm5Title: "Arm 5: KSA Expansion",
+                arm6Title: "Arm 6: Internal Team",
+                urgentBadge: "URGENT",
+                urgentTag: "Priority",
+                stealthTag: "Stealth Operation",
+                premiumTag: "Premium Segment",
+                paidServicesTag: "Paid Services",
+                criticalTag: "Critical",
+                approvedTag: "Dr. Soha Approved",
+                
+                // Arm 1
+                arm1Subtitle: "Building a comprehensive foundation for all marketing activities",
+                brandingObjective: "Objective",
+                brandingObjectiveText: "There is a clear need to build a comprehensive branding plan as a foundation for all marketing activities. This branding plan should support both short-term activations and long-term growth objectives.",
+                timeframe: "Timeframe Focus",
+                brandCoverage: "Brand Coverage",
+                growthPotential: "Growth Potential",
+                brandingComponents: "Key Branding Components",
+                shortTermTitle: "Short-Term Activations",
+                shortTermDesc: "Quick marketing wins and immediate brand awareness campaigns",
+                longTermTitle: "Long-Term Growth",
+                longTermDesc: "Sustainable brand building and market position development",
+                visualIdentityTitle: "Visual Identity",
+                visualIdentityDesc: "Consistent branding across all touchpoints and materials",
+                messagingTitle: "Brand Messaging",
+                messagingDesc: "Clear, consistent communication aligned with hospital values",
+
+                // Arm 2
+                arm2Subtitle: "Comprehensive marketing strategy with targeting by economic segments",
+                cLevelTitle: "C-Level Segment Strategy",
+                cLevelApproach: "Targeting Approach",
+                cLevelApproachText: "Current offers targeting the C-level segment already exist, but need to be marketed by cities or specific areas, not broadly. Target audiences should be segmented further by geographic location, job categories, and most common diseases per area.",
+                geoTargeting: "Geographic Segmentation",
+                geoTargetingDesc: "Market by cities or specific areas, not broadly",
+                jobCategories: "Job Categories",
+                jobCategoriesDesc: "Segment by professional background and industry",
+                diseaseAnalysis: "Disease Pattern Analysis",
+                diseaseAnalysisDesc: "Target based on most common diseases per area using available data",
+                specialOffersTitle: "Special C-Level Offers (Confidential)",
+                discountSurgeries: "Discounted Surgeries",
+                discountSurgeriesText: "The hospital is ready to announce surgeries at 50% discounted prices, and potentially more depending on the patient's case.",
+                confidentialityNotice: "Confidentiality Requirement:",
+                confidentialityText: "Dr. Soha owns a charitable organization that can cover surgery costs. Neither her name nor Eye World Hospital should be explicitly mentioned in connection with this charity.",
+                charityCoverageTitle: "Charity Coverage",
+                charityCoverageText: "The charitable organization can cover a large percentage of surgery costs, and in some cases, may cover up to 100% of the surgery cost for qualifying patients.",
+                strategyTitle: "Agreed Strategy",
+                strategyText: "Announce the initiative without directly naming Dr. Soha or the hospital. Still communicate it carefully and proudly to reach people who genuinely need this support while maintaining brand perception among A and B-level audiences.",
+                abLevelTitle: "A & B-Level Segments",
+                abLevelIntro: "Strong interest in targeting A and B-level audiences who can afford paid services. However, to build an effective plan, the following information is needed:",
+                clinicConfirmation: "Clinic Confirmation",
+                clinicConfirmationDesc: "Which clinics these segments will attend",
+                visitTimings: "Preferred Timings",
+                visitTimingsDesc: "The preferred timings for their visits",
+                abLevelOutcome: "Once this information is provided, a more accurate and targeted marketing plan can be developed.",
+                machinePromotionTitle: "Urgent Medical Machine Promotion",
+                machineIntro: "Certain medical machines need immediate promotion. The marketing plan should include promoting these machines for direct patient use and proposing rental or usage models with doctors as an additional revenue stream.",
+                machineListTitle: "Featured Medical Equipment",
+                schwindUsp: "Advanced corneal surgery system with precision laser technology for optimal surgical outcomes.",
+                optomapUsp: "Ultra-widefield retinal imaging for comprehensive eye examination and early detection.",
+                visanteUsp: "Anterior segment imaging for detailed cornea analysis and surgical planning.",
+                iolmasterUsp: "Precision biometry for premium intraocular lens calculations and selection.",
+                pentacamUsp: "3D anterior segment analysis for comprehensive surgical planning and diagnosis.",
+                humphreyUsp: "Automated visual field testing for glaucoma detection and monitoring.",
+                yagUsp: "Precision capsulotomy and iridotomy procedures for optimal patient outcomes.",
+                sltUsp: "Selective laser trabeculoplasty for effective glaucoma management without surgery.",
+                revenueModelTitle: "Revenue Model Options",
+                directPatientUse: "Direct Patient Use",
+                directPatientUseDesc: "Promote machines for direct patient treatments and procedures",
+                doctorRentalModel: "Doctor Rental Model",
+                doctorRentalModelDesc: "Rental or usage models with doctors as an additional revenue stream",
+
+                // Arm 3
+                arm3Subtitle: "The Underground Trigger - Strategic B2B partnerships",
+                b2bOverviewTitle: "B2B Line of Business",
+                b2bOverviewText: "This line focuses on B2B partnerships, primarily with insurance companies, creating an additional revenue stream through corporate agreements.",
+                whyInsuranceTitle: "Why Insurance Companies?",
+                existingConnection: "Existing Communication Line",
+                existingConnectionDesc: "Already existing communication due to insured patients visiting the hospital",
+                previousContact: "Previous Management Contact",
+                previousContactDesc: "Management has previously contacted several insurance companies",
+                interestShown: "Interest Expressed",
+                interestShownDesc: "These insurance companies showed interest in forming partnerships",
+                corporateAccess: "Corporate Client Access",
+                corporateAccessDesc: "Insurance companies have access to corporate clients with existing agreements",
+                opportunityTitle: "Opportunity",
+                opportunityIntro: "Insurance companies can introduce the hospital to corporates they already work with, enabling the hospital to sign B2B deals offering:",
+                discountedServices: "Discounted Medical Services",
+                discountedServicesDesc: "Special rates on medical services for corporate employees",
+                familyBenefits: "Extended Family Benefits",
+                familyBenefitsDesc: "Extended benefits coverage for employees' families",
+                currentIssueTitle: "Current Issue",
+                followUpRequired: "Communication Gap",
+                followUpRequiredText: "Communication with insurance companies was initiated but never followed up. No deals were closed, and no corporate contact lists were collected.",
+                noFollowUp: "No Follow-Up",
+                noFollowUpDesc: "Communication started but never followed through",
+                noDealsClosed: "No Deals Closed",
+                noDealsClosedDesc: "Despite interest, no formal partnerships established",
+                noContactLists: "No Corporate Lists",
+                noContactListsDesc: "No corporate contact lists were collected for follow-up",
+                requiredActionTitle: "Required Action",
+                readyToActivate: "Ready to Activate",
+                readyToActivateText: "This business line is clear, validated, and ready to activate. It only needs a structured activation and follow-up plan. Dr. Soha requested a clear marketing and business development plan to activate and close these B2B deals.",
+                step1Title: "Step 1: Contact Insurance Partners",
+                step1Desc: "Re-engage with previously contacted insurance companies",
+                step2Title: "Step 2: Collect Corporate Lists",
+                step2Desc: "Obtain corporate client contact information for B2B outreach",
+                step3Title: "Step 3: Present B2B Proposal",
+                step3Desc: "Develop and present partnership proposals to corporate clients",
+                step4Title: "Step 4: Close Deals",
+                step4Desc: "Finalize agreements and establish corporate partnerships",
+
+                // Arm 4
+                arm4Subtitle: "Operational framework before advertising launch",
+                managementOverviewTitle: "Project Complexity",
+                managementOverviewText: "This is a large project with multiple business arms, and each arm has sub-components. Before launching ad campaigns, a management and operational plan must be created first.",
+                totalArms: "Business Arms",
+                subComponents: "Sub-Components",
+                priorityAction: "Priority Action",
+                planPurposeTitle: "Purpose of Management Plan",
+                planPurposeText: "This plan will define priorities, responsibilities, and execution flow for all strategic arms.",
+                definePriorities: "Define Priorities",
+                definePrioritiesDesc: "Establish clear hierarchy and sequence of initiatives",
+                assignResponsibilities: "Assign Responsibilities",
+                assignResponsibilitiesDesc: "Define ownership for each component and deliverable",
+                executionFlow: "Execution Flow",
+                executionFlowDesc: "Create timeline and workflow for project execution",
+                accountabilityMechanisms: "Accountability",
+                accountabilityMechanismsDesc: "Establish tracking and reporting mechanisms",
+
+                // Arm 5
+                arm5Subtitle: "Strategic expansion into Saudi Arabian market",
+                ksaObjectiveTitle: "Strategic Goal",
+                ksaObjectiveText: "One of the major strategic goals is to open a branch in KSA. The proposed approach is to leverage the strong and well-known name of Dr. Ihab Osman.",
+                ksaStrategyTitle: "Market Entry Strategy",
+                ksaStrategyIntro: "Enter the KSA market through strategic positioning and reputation-driven marketing, specifically tailored to the Saudi market.",
+                reputationLeverage: "Leverage Dr. Ihab Osman's Brand",
+                reputationLeverageDesc: "Utilize existing reputation and recognition in the region",
+                premiumPositioning: "Premium Positioning",
+                premiumPositioningDesc: "Position as a premium healthcare destination in the Saudi market",
+                localizedMessaging: "Localized Messaging",
+                localizedMessagingDesc: "Tailor marketing messages to Saudi market preferences and culture",
+                localPartnerships: "Local Partnerships",
+                localPartnershipsDesc: "Build relationships with local partners and stakeholders",
+                regulatoryCompliance: "Regulatory Compliance",
+                regulatoryComplianceDesc: "Ensure compliance with Saudi healthcare regulations and standards",
+
+                // Arm 6
+                arm6Subtitle: "URGENT - Marketing team development and management plan",
+                teamStatusTitle: "Current Team Status",
+                teamStatusText: "Dr. Soha highlighted concerns regarding the current in-house marketing team at the hospital. The team consists of approximately 5-6 employees who are officially responsible for handling many of the marketing tasks outlined in this project.",
+                teamSize: "Team Members",
+                actionRequired: "Action Required",
+                teamTransformation: "Transformation Goal",
+                challengesTitle: "Current Challenges",
+                skillGapTitle: "Lack of Skills",
+                skillGapDesc: "Insufficient skills and marketing knowledge to handle advanced marketing tasks",
+                lowInitiativeTitle: "Low Initiative",
+                lowInitiativeDesc: "Low initiative and effort in executing assigned responsibilities",
+                noStructureTitle: "No Management Structure",
+                noStructureDesc: "Absence of clear managerial structure to supervise, guide, and ensure task completion",
+                requiredDirectionTitle: "Required Direction",
+                essentialRequirementTitle: "Essential Requirement",
+                essentialRequirementText: "To successfully deliver this project, a functional and accountable marketing team is essential. Dr. Soha acknowledged that this level of execution cannot be achieved without a structured team and leadership. External strategy alone is not enough without internal capability.",
+                developmentProgramTitle: "Development Program",
+                programIntro: "Design and implement a Marketing Team Development Program with the following components:",
+                skillAssessmentTitle: "Skill Assessment",
+                skillAssessmentDesc: "Assess current skill levels and identify capability gaps",
+                trainingTitle: "Training & Upskilling",
+                trainingDesc: "Targeted training aligned with hospital's marketing needs",
+                rolesKPIsTitle: "Clear Roles & KPIs",
+                rolesKPIsDesc: "Define clear roles, responsibilities, and performance metrics",
+                reportingStructureTitle: "Reporting Structure",
+                reportingStructureDesc: "Define reporting and management structure",
+                outcomeTitle: "Outcome Expectations",
+                willingMembersTitle: "Willing Team Members",
+                willingMembersDesc: "Team members willing to learn, develop, and commit will be fully supported and integrated into the future marketing structure",
+                unwillingMembersTitle: "Unwilling Team Members",
+                unwillingMembersDesc: "Team members unwilling or unable to meet required standards will be professionally and respectfully exited, acknowledging their contribution while prioritizing project success"
+            },
+            ar: {
+                navTitle: "الأذرع الاستراتيجية",
+                arm1Title: "الذراع الأول: الهوية والعلامة التجارية",
+                arm2Title: "الذراع الثاني: التسويق",
+                arm3Title: "الذراع الثالث: شراكات التأمين",
+                arm4Title: "الذراع الرابع: الإدارة والتنظيم",
+                arm5Title: "الذراع الخامس: التوسع في السعودية",
+                arm6Title: "الذراع السادس: الفريق الداخلي",
+                urgentBadge: "عاجل",
+                urgentTag: "أولوية قصوى",
+                stealthTag: "عملية سرية",
+                premiumTag: "شريحة مميزة",
+                paidServicesTag: "خدمات مدفوعة",
+                criticalTag: "حرج",
+                approvedTag: "موافقة د. سها",
+
+                // Arm 1
+                arm1Subtitle: "بناء أساس شامل لجميع أنشطة التسويق",
+                brandingObjective: "الهدف",
+                brandingObjectiveText: "فيه حاجة واضحة إننا نعمل خطة تسويقية شاملة وهية تكون أساس لكل الأنشطة التسويقية. الخطة دي هتدعم الأهداف قصيرة المدى والأهداف طويلة المدى للنمو.",
+                timeframe: "التركيز على الوقت",
+                brandCoverage: "تغطية العلامة التجارية",
+                growthPotential: "إمكانيات النمو",
+                brandingComponents: "مكونات العلامة التجارية الأساسية",
+                shortTermTitle: "أنشطة قصيرة المدى",
+                shortTermDesc: "انتصارات تسويقية سريعة وحملات توعية فورية",
+                longTermTitle: "النمو طويل المدى",
+                longTermDesc: "بناء علامة تجارية مستدامة وتطوير مكانة السوق",
+                visualIdentityTitle: "الهوية البصرية",
+                visualIdentityDesc: "علامة تجارية متسقة في كل نقاط الاتصال والمواد",
+                messagingTitle: "رسائل العلامة التجارية",
+                messagingDesc: "تواصل واضح ومتسق متوافق مع قيم المستشفى",
+
+                // Arm 2
+                arm2Subtitle: "استراتيجية تسويقية شاملة مع استهداف الشرائح الاقتصادية المختلفة",
+                cLevelTitle: "استراتيجية شريحة C",
+                cLevelApproach: "أسلوب الاستهداف",
+                cLevelApproachText: "العروض الموجهة لشريحة C موجودة بالفعل، بس لازم نعلن عنها في مناطق أو أماكن محددة مش بشكل عام. لازم نقسام الجمهور حسب الموقع الجغرافي، نوع الوظيفة، وأمراض المنطقة الأكثر شيوعاً.",
+                geoTargeting: "التقسيم الجغرافي",
+                geoTargetingDesc: "تسويق حسب المدن أو المناطق المحددة مش بشكل عام",
+                jobCategories: "أنواع الوظائف",
+                jobCategoriesDesc: "تقسيم حسب الخلفية المهنية والصناعة",
+                diseaseAnalysis: "تحليل أنماط الأمراض",
+                diseaseAnalysisDesc: "استهداف بناءً على الأمراض الأكثر شيوعاً في كل منطقة",
+                specialOffersTitle: "عروض خاصة لشريحة C (سرية)",
+                discountSurgeries: "عمليات بخصم 50%",
+                discountSurgeriesText: "المستشفى مستعد يعلن عن عمليات بخصم 50%، وكمان ممكن الخصم يكون أكبر حسب حالة المريض.",
+                confidentialityNotice: "متطلب السرية:",
+                confidentialityText: "د. سها تملك مؤسسة خيرية ممكن تغطي تكاليف العمليات. لازم اسمها واسم مستشفى أي ورلد ما يتربطوا بشكل مباشر بهذه المؤسسة الخيرية.",
+                charityCoverageTitle: "تغطية المؤسسة الخيرية",
+                charityCoverageText: "المؤسسة الخيرية ممكن تغطي نسبة كبيرة من تكاليف العملية، وفي بعض الحالات ممكن تغطي 100% من التكلفة.",
+                strategyTitle: "الاستراتيجية المتفق عليها",
+                strategyText: "نعلن المبادرة من غير ما نذكر اسم د. سoha أو المستشفى بشكل مباشر. بس نواصل بشكل حذر وفخور علشان نوصل للناس اللي محتاجة الدعم ده مع الحفاظ على صورة العلامة التجارية لدى شريحة A و B.",
+                abLevelTitle: "شريحة A و B",
+                abLevelIntro: "اهتمام قوي باستهداف شريحة A و B اللي قادرة تدفع مقابل الخدمات. لكن علشان نعمل خطة فعالة، محتاجين المعلومات التالية:",
+                clinicConfirmation: "تأكيد العيادات",
+                clinicConfirmationDesc: "العيادات اللي هيفضلها الجمهور ده",
+                visitTimings: "المواعيد المفضلة",
+                visitTimingsDesc: "المواعيد المفضلة لزيارتهم",
+                abLevelOutcome: "بعد ما نوفر المعلومات دي، نقدر نعمل خطة تسويقية أدق وأهدافها واضحة.",
+                machinePromotionTitle: "تسويق عاجل للمعدات الطبية",
+                machineIntro: "بعض المعدات الطبية محتاجة تسويق فوري. الخطة التسويقية لازم تشمل: الترويج للمعدات للاستخدام المباشر للمرضى، واقتراح نماذج تأجير أو استخدام مع الأطباء كمصدر دخل إضافي.",
+                machineListTitle: "المعدات الطبية المميزة",
+                schwindUsp: "نظام جراحة قرنية متقدم بتقنية ليزر دقيقة للحصول على نتائج جراحية مثالية.",
+                optomapUsp: "تصوير شبكية عين عريض جداً لفحص شامل للعين والكشف المبكر.",
+                visanteUsp: "تصوير الجزء الأمامي من العين لتحليل دقيق للقرنية وتخطيط العمليات.",
+                iolmasterUsp: "قياسات بيومترية دقيقة لحسابات العدسات داخل العين واختيارها.",
+                pentacamUsp: "تحليل ثلاثي الأبعاد للجزء الأمامي من العين للتخطيط الجراحي الشامل.",
+                humphreyUsp: "اختبار ميدان الرؤية الآلي للكشف عن glaucoma ومتابعته.",
+                yagUsp: "إجراءات ليزر دقيقة لقطع المحفظة والقزحية للحصول على نتائج مثالية.",
+                sltUsp: "ليزر انتقائي للجسم الهدبي لإدارة فعالة لل glaucoma بدون جراحة.",
+                revenueModelTitle: "نماذج مصادر الدخل",
+                directPatientUse: "استخدام مباشر للمرضى",
+                directPatientUseDesc: "الترويج للمعدات للاستخدام المباشر في العلاجات والإجراءات",
+                doctorRentalModel: "نموذج التأجير للأطباء",
+                doctorRentalModelDesc: "نماذج تأجير أو استخدام مع الأطباء كمصدر دخل إضافي",
+
+                // Arm 3
+                arm3Subtitle: "الزناد السري - شراكات استراتيجية B2B",
+                b2bOverviewTitle: "خط أعمال B2B",
+                b2bOverviewText: "الذراع ده مركز على شراكات B2B، بشكل أساسي مع شركات التأمين، علشان نخلق مصدر دخل إضافي من خلال الاتفاقيات مع الشركات.",
+                whyInsuranceTitle: "ليه شركات التأمين؟",
+                existingConnection: "خط تواصل قائم",
+                existingConnectionDesc: "تواصل قائم بالفعل بسبب المرضى المؤمن عليهم اللي يزورون المستشفى",
+                previousContact: "تواصل سابق من الإدارة",
+                previousContactDesc: "الإدارة اتصلت قبل كده بعدة شركات تأمين",
+                interestShown: "اهتمام مُعلن",
+                interestShownDesc: "شركات التأمين اللي اتصلنا بيها أبدت اهتمام بالشراكات",
+                corporateAccess: "وصول لعملاء الشركات",
+                corporateAccessDesc: "شركات التأمين عندها وصول لعملاء الشركات اللي عندهم اتفاقيات قائمة",
+                opportunityTitle: "الفرصة",
+                opportunityIntro: "شركات التأمين ممكن تقدم المستشفى للشركات اللي شغالة معاها، وده يتيح للمستشفى توقع اتفاقيات B2B تقدم:",
+                discountedServices: "خدمات طبية مخفضة",
+                discountedServicesDesc: "أسعار خاصة على الخدمات الطبية لموظفي الشركات",
+                familyBenefits: "مزايا عائلية موسعة",
+                familyBenefitsDesc: "تغطية مزايا موسعة لأسر الموظفين",
+                currentIssueTitle: "المشكلة الحالية",
+                followUpRequired: "فجوة في التواصل",
+                followUpRequiredText: "الاتصال مع شركات التأمين بدأ بس ما تمشيش. ما اتقفلش صفقات، وما جمش قوائم اتصال للشركات.",
+                noFollowUp: "متابعة معدومة",
+                noFollowUpDesc: "الاتصال بدأ بس ما تمشيش",
+                noDealsClosed: "ما اتقفلش صفقات",
+                noDealsClosedDesc: "رغم الاهتمام، ما اتأسستش شراكات رسمية",
+                noContactLists: "قوائم شركات معدومة",
+                noContactListsDesc: "ما جمش قوائم اتصال للشركات للمتابعة",
+                requiredActionTitle: "الإجراء المطلوب",
+                readyToActivate: "جاهز للتفعيل",
+                readyToActivateText: "خط الأعمال ده واضح، تم التحقق منه، وجاهز للتفعيل. محتاج بس خطة تفعيل ومتابعة منظمة. د. سها طلبت خطة تسويق وتطوير أعمال واضحة علشان نفعّل ونقفل صفقات B2B.",
+                step1Title: "خطوة 1: تواصل مع شركاء التأمين",
+                step1Desc: "إعادة التواصل مع شركات التأمين اللي اتصلنا بيها قبل كده",
+                step2Title: "خطوة 2: جمع قوائم الشركات",
+                step2Desc: "الحصول على معلومات الاتصال للشركات لاستهداف B2B",
+                step3Title: "خطوة 3: تقديم عرض B2B",
+                step3Desc: "تطوير وتقديم عروض الشراكة لعملاء الشركات",
+                step4Title: "خطوة 4: قفل الصفقات",
+                step4Desc: "توقيع الاتفاقيات وتأسيس شراكات مع الشركات",
+
+                // Arm 4
+                arm4Subtitle: "الإطار التشغيلي قبل إطلاق الحملات الإعلانية",
+                managementOverviewTitle: "تعقيد المشروع",
+                managementOverviewText: "المشروع ده كبير فيه أذرع عمل متعددة، وكل ذراع فيه مكونات فرعية. قبل ما نطلق الحملات الإعلانية، لازم نعمل خطة إدارة وتشغيلية أولاً.",
+                totalArms: "أذرع العمل",
+                subComponents: "المكونات الفرعية",
+                priorityAction: "الإجراء الأولوي",
+                planPurposeTitle: "غرض خطة الإدارة",
+                planPurposeText: "الخطة دي هتحدد الأولويات والمسؤوليات وسير التنفيذ لكل الأذرع الاستراتيجية.",
+                definePriorities: "تحديد الأولويات",
+                definePrioritiesDesc: "تأسيس تسلسل واضح ومبادرات مرتبة",
+                assignResponsibilities: "توزيع المسؤوليات",
+                assignResponsibilitiesDesc: "تعريف الملكية لكل مكون ونتيجة",
+                executionFlow: "سير التنفيذ",
+                executionFlowDesc: "إنشاء جدول زمني وسير عمل لتنفيذ المشروع",
+                accountabilityMechanisms: "المساءلة",
+                accountabilityMechanismsDesc: "تأسيس آليات تتبع وتقارير",
+
+                // Arm 5
+                arm5Subtitle: "توسع استراتيجي في السوق السعودي",
+                ksaObjectiveTitle: "الهدف الاستراتيجي",
+                ksaObjectiveText: "من الأهداف الاستراتيجية الرئيسية إننا نفتح فرع في السعودية. النهج المقترح هو الاعتماد على الاسم القوي والمشهور للدكتور إيهاب عثمان.",
+                ksaStrategyTitle: "استراتيجية دخول السوق",
+                ksaStrategyIntro: "ندخل السوق السعودي من خلال التموضع الاستراتيجي وتسويق قائم على السمعة، متكيف بشكل خاص مع السوق السعودي.",
+                reputationLeverage: "استغلال علامة د. إيهاب عثمان",
+                reputationLeverageDesc: "استخدام السمعة والاعتراف الموجود في المنطقة",
+                premiumPositioning: " التموضع المميز",
+                premiumPositioningDesc: "التموضع كوجهة رعاية صحية مميزة في السوق السعودي",
+                localizedMessaging: "رسائل مخصصة",
+                localizedMessagingDesc: "تكييف رسائل التسويق لتفضيلات السوق السعودي وثقافته",
+                localPartnerships: "شراكات محلية",
+                localPartnershipsDesc: "بناء علاقات مع شركاء محليين وأصحاب مصلحة",
+                regulatoryCompliance: "الامتثال التنظيمي",
+                regulatoryComplianceDesc: "ضمان الامتثال للوائح ومعايير الرعاية الصحية السعودية",
+
+                // Arm 6
+                arm6Subtitle: "عاجل - برنامج تطوير فريق التسويق و خطة الإدارة",
+                teamStatusTitle: "حالة الفريق الحالية",
+                teamStatusText: "د. سها عبرت عن قلقها بالنسبة للفريق التسويقي الداخلي في المستشفى. الفريق حوالي 5-6 موظفين مسؤولين رسمياً عن تنفيذ كثير من المهام التسويقية في المشروع ده.",
+                teamSize: "أعضاء الفريق",
+                actionRequired: "إجراء مطلوب",
+                teamTransformation: "هدف التحول",
+                challengesTitle: "التحديات الحالية",
+                skillGapTitle: "فجوة في المهارات",
+                skillGapDesc: "مهارات ومعرفة تسويقية غير كافية للتعامل مع المهام التسويقية المتقدمة",
+                lowInitiativeTitle: "مبادرة منخفضة",
+                lowInitiativeDesc: "مبادرة وجهد منخفض في تنفيذ المسؤوليات المكلفة",
+                noStructureTitle: "بدون هيكل إداري",
+                noStructureDesc: "غياب هيكل إداري واضح للإشراف والتوجيه وضمان إنجاز المهام",
+                requiredDirectionTitle: "الاتجاه المطلوب",
+                essentialRequirementTitle: "متطلب أساسي",
+                essentialRequirementText: "علشان ننفذ المشروع ده بنجاح، لازم يكون عندنا فريق تسويقي فعال وقابل للمساءلة. د. سها أكدت أن مستوى التنفيذ ده ما يتحققش بدون فريق ومن leadership منظم. الاستراتيجية الخارجية لوحدها مش كفاية بدون قدرة داخلية.",
+                developmentProgramTitle: "برنامج التطوير",
+                programIntro: "تصميم وتنفيذ برنامج تطوير فريق التسويق بالمكونات التالية:",
+                skillAssessmentTitle: "تقييم المهارات",
+                skillAssessmentDesc: "تقييم مستويات المهارات الحالية وتحديد الفجوات",
+                trainingTitle: "التدريب والتأهيل",
+                trainingDesc: "تدريب موجه متوافق مع احتياجات المستشفى التسويقية",
+                rolesKPIsTitle: "أدوار ومقاييس أداء واضحة",
+                rolesKPIsDesc: "تعريف أدوار ومسؤوليات ومقاييس أداء واضحة",
+                reportingStructureTitle: "هيكل التقارير",
+                reportingStructureDesc: "تعريف هيكل التقارير والإدارة",
+                outcomeTitle: "التوقعات للنتائج",
+                willingMembersTitle: "أعضاء الفريق المستعدين",
+                willingMembersDesc: "أعضاء الفريق اللي مستعدين يتعلموا ويطوروا وي commitment هيتم دعمهم بالكامل ودمجهم في هيكل التسويق المستقبلي",
+                unwillingMembersTitle: "أعضاء الفريق غير المستعدين",
+                unwillingMembersDesc: "أعضاء الفريق غير المستعدين أو القادرين على تلبية المعايير المطلوبة هيتم خروجهم بشكل مهني ومحترم، مع الاعتراف بمساهمتهم مع إعطاء الأولوية لنجاح المشروع"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            // Update document direction
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            // Update language toggle buttons
+            document.querySelectorAll('.lang-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.lang === currentLang);
+            });
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            // Update sidebar
+            const sidebar = document.querySelector('.sidebar');
+            if (currentLang === 'ar') {
+                sidebar.style.left = 'auto';
+                sidebar.style.right = '0';
+            } else {
+                sidebar.style.left = '0';
+                sidebar.style.right = 'auto';
+            }
+        }
+
+        function showSection(sectionId, navElement) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            navElement.classList.add('active');
+
+            // Close sidebar on mobile
+            document.getElementById('sidebar').classList.remove('open');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+
+            // Scroll to top
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLanguage();
+        });
+    </script>
+</body>
+</html>
